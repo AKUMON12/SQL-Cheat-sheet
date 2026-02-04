@@ -34,25 +34,38 @@ Follow this step-by-step tutorial to add MySQL to your PATH on Windows:
 
 ---
 
-## Login to MySQL
-
-Log in as the root user (you will be prompted for a password):
+## 🔐 Login & Setup
 
 ```bash
 mysql -u root -p
 ```
 
+```bash
+# Add MySQL to PATH (macOS/Linux)
+export PATH="/usr/local/mysql/bin:$PATH"
+```
+
 ---
 
-## User Management
-
-### Show Existing Users
-
-Displays all MySQL users and the hosts they are allowed to connect from.
+## 👤 User Management
 
 ```sql
-SELECT User, Host FROM mysql.user;
+-- Create user
+CREATE USER 'appuser'@'localhost' IDENTIFIED BY 'password';
+
+-- Grant permissions
+GRANT ALL PRIVILEGES ON *.* TO 'appuser'@'localhost';
+FLUSH PRIVILEGES;
+
+-- View permissions
+SHOW GRANTS FOR 'appuser'@'localhost';
+
+-- Remove user
+DROP USER 'appuser'@'localhost';
 ```
+
+✅ **Real-world use**:
+Create separate users for **apps**, **admins**, and **read-only reporting**.
 
 ---
 
@@ -115,7 +128,7 @@ exit;
 
 ---
 
-## Database Management
+##🗄️ Database Management
 
 ### Show All Databases
 
@@ -130,6 +143,9 @@ SHOW DATABASES;
 ```sql
 CREATE DATABASE acme;
 ```
+
+✅ **Best practice**:
+Use one database per application or service.
 
 ---
 
@@ -153,7 +169,7 @@ USE acme;
 
 ---
 
-## Table Management
+##📋Table Management
 
 ### Create a Table
 
